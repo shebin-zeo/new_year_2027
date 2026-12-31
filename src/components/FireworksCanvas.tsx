@@ -2,19 +2,19 @@ import { useEffect, useRef } from 'react'
 
 type Point = { x: number; y: number }
 type Spark = Point & { vx: number; vy: number; age: number; maxAge: number; hue: number; size: number; drag: number; gravity: number; trail: Point[] }
-type Rocket = Point & { startX: number; startY: number; targetX: number; targetY: number; age: number; duration: number; hue: number; quiet: boolean; forceSound: boolean; trail: Point[] }
+type Rocket = Point & { startX: number; startY: number; targetX: number; targetY: number; age: number; duration: number; hue: number; trail: Point[] }
 type Flash = Point & { age: number; maxAge: number; hue: number }
-type BurstDetail = { x?: number; y?: number; forceSound?: boolean }
-type Props = { finale: boolean; soundEnabled: boolean; reducedMotion: boolean }
+type BurstDetail = { x?: number; y?: number }
+type Props = { finale: boolean; reducedMotion: boolean }
 
 const palette = [43, 46, 265, 331, 182]
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 
-export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }: Props) {
+export default function FireworksCanvas({ finale, reducedMotion }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const launchRef = useRef<(x: number, y: number, quiet?: boolean, forceSound?: boolean) => void>(() => {})
-  const soundRef = useRef(soundEnabled)
-  soundRef.current = soundEnabled
+  const launchRef = useRef<(x: number, y: number) => void>(() => {})
+  const finaleRef = useRef(finale)
+  finaleRef.current = finale
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -28,7 +28,6 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
     const rockets: Rocket[] = []
     const sparks: Spark[] = []
     const flashes: Flash[] = []
-    const audio = { current: null as AudioContext | null, noise: null as AudioBuffer | null }
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -41,53 +40,7 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     }
 
-    const prepareAudio = (force: boolean) => {
-      if (!soundRef.current && !force) return
-      try {
-        audio.current ??= new AudioContext()
-        if (audio.current.state === 'suspended') void audio.current.resume().catch(() => {})
-      } catch { /* Sound is optional. */ }
-    }
-
-    const playSound = (force: boolean) => {
-      if ((!soundRef.current && !force) || !audio.current || audio.current.state !== 'running') return
-      try {
-        const ac = audio.current
-        const now = ac.currentTime
-        if (!audio.noise) {
-          const buffer = ac.createBuffer(1, Math.floor(ac.sampleRate * .16), ac.sampleRate)
-          const data = buffer.getChannelData(0)
-          for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
-          audio.noise = buffer
-        }
-        const noise = ac.createBufferSource()
-        const filter = ac.createBiquadFilter()
-        const popGain = ac.createGain()
-        noise.buffer = audio.noise
-        filter.type = 'lowpass'
-        filter.frequency.setValueAtTime(random(750, 1500), now)
-        popGain.gain.setValueAtTime(.0001, now)
-        popGain.gain.exponentialRampToValueAtTime(.065, now + .008)
-        popGain.gain.exponentialRampToValueAtTime(.0001, now + .15)
-        noise.connect(filter).connect(popGain).connect(ac.destination)
-        noise.start(now)
-        noise.stop(now + .16)
-
-        const shimmer = ac.createOscillator()
-        const shimmerGain = ac.createGain()
-        shimmer.type = 'sine'
-        shimmer.frequency.setValueAtTime(random(700, 1050), now)
-        shimmer.frequency.exponentialRampToValueAtTime(220, now + .24)
-        shimmerGain.gain.setValueAtTime(.0001, now)
-        shimmerGain.gain.exponentialRampToValueAtTime(.028, now + .012)
-        shimmerGain.gain.exponentialRampToValueAtTime(.0001, now + .25)
-        shimmer.connect(shimmerGain).connect(ac.destination)
-        shimmer.start(now)
-        shimmer.stop(now + .26)
-      } catch { /* Keep the visual celebration running if audio is unavailable. */ }
-    }
-
-    const burst = (x: number, y: number, hue: number, quiet: boolean, forceSound: boolean) => {
+    const burst = (x: number, y: number, hue: number) => {
       flashes.push({ x, y, age: 0, maxAge: reducedMotion ? 10 : 18, hue })
       const count = reducedMotion ? 20 : 62
       for (let i = 0; i < count; i++) {
@@ -106,7 +59,6 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
         }
       }
       if (sparks.length > 900) sparks.splice(0, sparks.length - 900)
-      if (!quiet) playSound(forceSound)
     }
 
     const draw = (timestamp: number) => {
@@ -135,7 +87,7 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
         ctx.fillStyle = '#fff8df'
         ctx.fill()
         if (progress === 1) {
-          burst(rocket.targetX, rocket.targetY, rocket.hue, rocket.quiet, rocket.forceSound)
+          burst(rocket.targetX, rocket.targetY, rocket.hue)
           rockets.splice(i, 1)
         }
       }
@@ -191,16 +143,15 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
       else { ctx.clearRect(0, 0, width, height); frame = 0; lastTime = 0 }
     }
 
-    const launch = (x: number, y: number, quiet = false, forceSound = false) => {
+    const launch = (x: number, y: number) => {
       if (document.hidden) return
       const hue = palette[Math.floor(Math.random() * palette.length)]
-      prepareAudio(forceSound)
-      if (reducedMotion) burst(x, y, hue, quiet, forceSound)
+      if (reducedMotion) burst(x, y, hue)
       else {
         const startY = Math.min(height + 15, y + Math.max(150, height * .24))
         const startX = x + random(-75, 75)
         rockets.push({ x: startX, y: startY, startX, startY,
-          targetX: x, targetY: y, age: 0, duration: random(17, 25), hue, quiet, forceSound, trail: [] })
+          targetX: x, targetY: y, age: 0, duration: random(17, 25), hue, trail: [] })
         if (rockets.length > 24) rockets.shift()
       }
       if (!frame) frame = requestAnimationFrame(draw)
@@ -208,12 +159,13 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
     launchRef.current = launch
 
     const onPointer = (event: PointerEvent) => {
-      if (event.button !== 0 || (event.target as HTMLElement)?.closest('input, textarea, [role="dialog"], [data-firework-skip]')) return
+      if (!finaleRef.current || event.button !== 0 || (event.target as HTMLElement)?.closest('input, textarea, [role="dialog"], [data-firework-skip]')) return
       launch(event.clientX, event.clientY)
     }
     const onCustom = (event: Event) => {
+      if (!finaleRef.current) return
       const detail = (event as CustomEvent<BurstDetail>).detail
-      launch(detail?.x ?? width * random(.25, .75), detail?.y ?? height * random(.18, .55), false, detail?.forceSound)
+      launch(detail?.x ?? width * random(.25, .75), detail?.y ?? height * random(.18, .55))
     }
     resize()
     window.addEventListener('resize', resize)
@@ -224,16 +176,14 @@ export default function FireworksCanvas({ finale, soundEnabled, reducedMotion }:
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointerdown', onPointer)
       window.removeEventListener('newyear:burst', onCustom)
-      if (audio.current) void audio.current.close().catch(() => {})
     }
   }, [reducedMotion])
 
   useEffect(() => {
     if (!finale) return
-    let count = 0
     const launch = () => {
       if (document.hidden) return
-      launchRef.current(window.innerWidth * random(.12, .88), window.innerHeight * random(.14, .56), count++ % 3 !== 0)
+      launchRef.current(window.innerWidth * random(.12, .88), window.innerHeight * random(.14, .56))
     }
     launch()
     const interval = window.setInterval(launch, reducedMotion ? 2300 : 850)

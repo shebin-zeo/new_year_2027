@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react'
 const target = new Date(2027, 0, 1, 0, 0, 0)
 const timeLeft = () => Math.max(0, target.getTime() - Date.now())
 
-type Props = { preview: boolean; onPreview: () => void; onCard: () => void; onNewYear: (arrived: boolean) => void; reducedMotion: boolean }
+type Props = { onCard: () => void; onNewYear: (arrived: boolean) => void; reducedMotion: boolean }
 
-export default function HeroCountdown({ preview, onPreview, onCard, onNewYear, reducedMotion }: Props) {
+export default function HeroCountdown({ onCard, onNewYear, reducedMotion }: Props) {
   const [remaining, setRemaining] = useState(timeLeft)
   const arrived = remaining === 0
 
@@ -31,8 +31,8 @@ export default function HeroCountdown({ preview, onPreview, onCard, onNewYear, r
     <div className="hero-noise" aria-hidden="true" />
     <div className="hero-content">
       <motion.div {...enter} transition={{ delay: .08, duration: .7 }} className="eyebrow"><span className="eyebrow-line" /> AN INVITATION TO BEGIN AGAIN <span className="eyebrow-line" /></motion.div>
-      <motion.h1 {...enter} transition={{ delay: .16, duration: .8 }} className="hero-title">{arrived || preview ? <>Happy New<br /><em>Year 2027<span className="gold-dot">!</span></em></> : <>The best is<br /><em>yet to come<span className="gold-dot">.</span></em></>}</motion.h1>
-      <motion.p {...enter} transition={{ delay: .27, duration: .75 }} className="hero-copy">{arrived || preview ? 'The moment is here. Make a wish, hold it close, and step into everything waiting for you.' : 'One last breath. One beautiful beginning. Here’s to the moments we haven’t met yet.'}</motion.p>
+      <motion.h1 {...enter} transition={{ delay: .16, duration: .8 }} className="hero-title">{arrived ? <>Happy New<br /><em>Year 2027<span className="gold-dot">!</span></em></> : <>The best is<br /><em>yet to come<span className="gold-dot">.</span></em></>}</motion.h1>
+      <motion.p {...enter} transition={{ delay: .27, duration: .75 }} className="hero-copy">{arrived ? 'The moment is here. Make a wish, hold it close, and step into everything waiting for you.' : 'One last breath. One beautiful beginning. Here’s to the moments we haven’t met yet.'}</motion.p>
       <motion.div {...enter} transition={{ delay: .37, duration: .75 }} className="hero-actions">
         <button className="button button-gold magnetic" onClick={onCard}>Create a greeting <ArrowUpRight size={17} /></button>
         <button className="button button-text" onClick={() => document.getElementById('wish-wall')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })}>Explore wishes <ArrowDownRight size={17} /></button>
@@ -49,12 +49,11 @@ export default function HeroCountdown({ preview, onPreview, onCard, onNewYear, r
     </motion.div>
 
     <motion.div {...enter} transition={{ delay: .55, duration: .75 }} className="countdown-wrap">
-      <div className="countdown-head"><span><span className="live-dot" /> {arrived || preview ? 'THE CELEBRATION IS HERE' : 'COUNTING DOWN TO MIDNIGHT'}</span><span className="countdown-zone"><MapPin size={13} /> YOUR LOCAL TIME · {zone.toUpperCase()}</span></div>
+      <div className="countdown-head"><span><span className="live-dot" /> {arrived ? 'THE CELEBRATION IS HERE' : 'COUNTING DOWN TO MIDNIGHT'}</span><span className="countdown-zone"><MapPin size={13} /> YOUR LOCAL TIME · {zone.toUpperCase()}</span></div>
       <div className="countdown-main">
-        <div className="countdown-grid" aria-live="off">{units.map((unit, index) => <div className="countdown-unit" key={unit.label}><strong className="tabular-nums">{String(arrived || preview ? 0 : unit.value).padStart(2, '0')}</strong><span>{unit.label}</span>{index < 3 && <i>:</i>}</div>)}</div>
-        <button className={`preview-button ${preview ? 'active' : ''}`} data-firework-skip onClick={onPreview} aria-pressed={preview}><Sparkles size={16} /> {preview ? 'End preview' : 'Preview celebration'}</button>
+        <div className="countdown-grid" aria-live="off">{units.map((unit, index) => <div className="countdown-unit" key={unit.label}><strong className="tabular-nums">{String(unit.value).padStart(2, '0')}</strong><span>{unit.label}</span>{index < 3 && <i>:</i>}</div>)}</div>
       </div>
     </motion.div>
-    <div className="hero-bottom"><span>SCROLL TO CELEBRATE</span><span className="scroll-line" /><span className="tap-hint">✦ &nbsp; TAP ANYWHERE TO LIGHT UP THE SKY</span><span>01 / 03</span></div>
+    <div className="hero-bottom"><span>SCROLL TO CELEBRATE</span><span className="scroll-line" /><span className="tap-hint">✦ &nbsp; {arrived ? 'TAP ANYWHERE TO LIGHT UP THE SKY' : 'THE SKY OPENS AT MIDNIGHT'}</span><span>01 / 03</span></div>
   </section>
 }
