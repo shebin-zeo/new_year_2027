@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, MapPin, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { getCountdownUnits, getRemainingMilliseconds } from '../lib/countdown'
 
 const target = new Date(2027, 0, 1, 0, 0, 0)
-const timeLeft = () => Math.max(0, target.getTime() - Date.now())
+const timeLeft = () => getRemainingMilliseconds(target.getTime(), Date.now())
 
 type Props = { onCard: () => void; onNewYear: (arrived: boolean) => void; reducedMotion: boolean }
 
@@ -17,13 +18,7 @@ export default function HeroCountdown({ onCard, onNewYear, reducedMotion }: Prop
     return () => window.clearInterval(interval)
   }, [arrived, onNewYear])
 
-  const seconds = Math.ceil(remaining / 1000)
-  const units = [
-    { label: 'DAYS', value: Math.floor(seconds / 86400) },
-    { label: 'HOURS', value: Math.floor((seconds % 86400) / 3600) },
-    { label: 'MINUTES', value: Math.floor((seconds % 3600) / 60) },
-    { label: 'SECONDS', value: seconds % 60 },
-  ]
+  const units = getCountdownUnits(remaining)
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replaceAll('_', ' ')
   const enter = { initial: { opacity: 0, y: reducedMotion ? 0 : 25 }, animate: { opacity: 1, y: 0 } }
   const entrance = (delay: number, duration: number) => reducedMotion ? { duration: 0 } : { delay, duration }
