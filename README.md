@@ -32,6 +32,10 @@ The workflow in `.github/workflows/deploy.yml` installs from the committed lockf
 
 The Vite base path is set automatically for a normal project repository or a `YOUR_USERNAME.github.io` user site.
 
+## Pull request security checks
+
+`.github/workflows/security.yml` scans pull requests for exposed secrets with Gitleaks. Dependency Review checks newly introduced packages for high-severity vulnerabilities and reviews their licenses against the allowlist in that workflow. Update the allowlist through a reviewed pull request if the project deliberately adopts another license.
+
 Wishes, time capsule notes, greeting card details, and the sound preference are saved in the current browser's localStorage. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
 
 Audio files live in `public/audio`. When visitors enable music, the countdown track plays before local midnight, then switches to the New Year track with a low fireworks ambience at midnight. The fireworks finale and interactive bursts begin only at midnight. Browsers may require a tap before audio can start; the music control shows this when needed.
