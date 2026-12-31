@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { useStoredState } from '../lib/storage'
 
 type Wish = { id: string; text: string; author: string; color: string; date: string; seed?: boolean; likes: number; liked?: boolean }
+type WishSort = 'recent' | 'popular'
 
 const colors = [
   { name: 'Champagne', value: 'gold' },
@@ -26,13 +27,17 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
   const [color, setColor] = useState('gold')
   const [query, setQuery] = useState('')
   const [filterColor, setFilterColor] = useState('all')
+  const [sortBy, setSortBy] = useStoredState<WishSort>('midnight-2027-wish-sort', 'recent')
   const [justAdded, setJustAdded] = useState(false)
 
   const search = query.trim().toLocaleLowerCase()
-  const visibleWishes = wishes.filter(wish =>
+  const filteredWishes = wishes.filter(wish =>
     (filterColor === 'all' || wish.color === filterColor) &&
     (!search || `${wish.text} ${wish.author}`.toLocaleLowerCase().includes(search)),
   )
+  const visibleWishes = sortBy === 'popular'
+    ? [...filteredWishes].sort((first, second) => second.likes - first.likes)
+    : filteredWishes
 
   const clearFilters = () => {
     setQuery('')
@@ -82,7 +87,15 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
             {colors.map(item => <button type="button" data-firework-skip key={item.value} className={`wish-filter-${item.value}`} aria-pressed={filterColor === item.value} onClick={() => setFilterColor(item.value)}>{item.name}</button>)}
           </div>
         </div>
-        <p className="wish-results" role="status">Showing {visibleWishes.length} of {wishes.length} wishes</p>
+        <div className="wish-list-toolbar">
+          <p className="wish-results" role="status">Showing {visibleWishes.length} of {wishes.length} wishes</p>
+          <label className="wish-sort" htmlFor="wish-sort">SORT BY
+            <select id="wish-sort" value={sortBy} onChange={event => setSortBy(event.target.value as WishSort)}>
+              <option value="recent">Newest first</option>
+              <option value="popular">Most loved</option>
+            </select>
+          </label>
+        </div>
         {visibleWishes.length === 0 ? <div className="wish-empty"><Sparkles size={22} aria-hidden="true" /><p>No wishes match your search.</p><button type="button" data-firework-skip onClick={clearFilters}>Show all wishes</button></div> :
           <div className="wish-grid"><AnimatePresence initial={false}>{visibleWishes.map((wish, index) => <motion.article layout={!reducedMotion} initial={{ opacity: 0, y: reducedMotion ? 0 : 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: reducedMotion ? 1 : .95 }} transition={{ delay: reducedMotion ? 0 : Math.min(index * .05, .25), duration: reducedMotion ? 0 : .3 }} className={`wish-card wish-${wish.color}`} key={wish.id}>
             <div className="wish-quote">“</div><p>{wish.text}</p><div className="wish-card-foot"><div><strong>{wish.author}</strong><span>{wish.date}</span></div><div className="wish-card-actions"><button onClick={() => toggleLike(wish.id)} aria-label={`${wish.liked ? 'Unlike' : 'Like'} wish from ${wish.author}`} className={wish.liked ? 'liked' : ''}><Heart size={15} fill={wish.liked ? 'currentColor' : 'none'} /> {wish.likes}</button>{!wish.seed && <button onClick={() => setWishes(current => current.filter(item => item.id !== wish.id))} aria-label={`Remove wish from ${wish.author}`}><Trash2 size={14} /></button>}</div></div>

@@ -42,3 +42,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .wish-empty p{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:17px}
 .wish-empty button{padding:6px 8px;border:0;border-bottom:1px solid rgba(245,208,97,.55);background:transparent;color:#f5d061;font-size:11px;font-weight:700}
 .wish-empty button:focus-visible{outline:2px solid #f5d061;outline-offset:3px}
+.wish-list-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 15px;margin:0 0 13px}
+.wish-list-toolbar .wish-results{margin:0}
+.wish-sort{display:flex;align-items:center;gap:9px;color:#8e8793;font-size:9px;font-weight:700;letter-spacing:.13em;white-space:nowrap}
+.wish-sort select{min-height:34px;min-width:130px;padding:5px 26px 5px 10px;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:#17151f;color:#eee6e2;font-size:11px;font-weight:600;letter-spacing:0;cursor:pointer;color-scheme:dark}
+.wish-sort select:hover{border-color:rgba(245,208,97,.5)}
+.wish-sort select:focus-visible{outline:2px solid #f5d061;outline-offset:2px}
