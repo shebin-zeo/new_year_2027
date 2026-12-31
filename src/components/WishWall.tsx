@@ -27,6 +27,7 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
   const [color, setColor] = useState('gold')
   const [query, setQuery] = useState('')
   const [filterColor, setFilterColor] = useState('all')
+  const [likedOnly, setLikedOnly] = useState(false)
   const [mineOnly, setMineOnly] = useState(false)
   const [sortBy, setSortBy] = useStoredState<WishSort>('midnight-2027-wish-sort', 'recent')
   const [justAdded, setJustAdded] = useState(false)
@@ -34,6 +35,7 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
   const search = query.trim().toLocaleLowerCase()
   const filteredWishes = wishes.filter(wish =>
     (filterColor === 'all' || wish.color === filterColor) &&
+    (!likedOnly || wish.liked === true) &&
     (!mineOnly || !wish.seed) &&
     (!search || `${wish.text} ${wish.author}`.toLocaleLowerCase().includes(search)),
   )
@@ -44,6 +46,7 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
   const clearFilters = () => {
     setQuery('')
     setFilterColor('all')
+    setLikedOnly(false)
     setMineOnly(false)
   }
 
@@ -86,9 +89,10 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
         <div className="wish-filters">
           <label className="wish-search" htmlFor="wish-search"><Search size={16} aria-hidden="true" /><span className="sr-only">Search wishes by text or author</span><input id="wish-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search wishes or names" /></label>
           <div className="wish-filter-colors" role="group" aria-label="Filter wishes">
-            <button type="button" data-firework-skip aria-pressed={filterColor === 'all' && !mineOnly} onClick={() => { setFilterColor('all'); setMineOnly(false) }}>All</button>
+            <button type="button" data-firework-skip aria-pressed={filterColor === 'all' && !likedOnly && !mineOnly} onClick={() => { setFilterColor('all'); setLikedOnly(false); setMineOnly(false) }}>All</button>
             {colors.map(item => <button type="button" data-firework-skip key={item.value} className={`wish-filter-${item.value}`} aria-pressed={filterColor === item.value} onClick={() => setFilterColor(item.value)}>{item.name}</button>)}
             <button type="button" data-firework-skip aria-pressed={mineOnly} onClick={() => setMineOnly(current => !current)}>My wishes</button>
+            <button type="button" data-firework-skip aria-pressed={likedOnly} onClick={() => setLikedOnly(current => !current)}>Liked wishes</button>
           </div>
         </div>
         <div className="wish-list-toolbar">
