@@ -21,3 +21,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .hero-art-scene{position:relative;width:100%;height:480px;display:grid;place-items:center;transform-origin:center center}
 @media(max-width:800px){.hero-art-scene{height:440px}}
 @media(max-width:580px){.hero-art-scene{height:330px}}
+
+.wishes-area{min-width:0}
+.wish-filters{display:grid;gap:12px;margin:12px 0 8px}
+.wish-search{min-height:43px;display:flex;align-items:center;gap:11px;padding:0 13px;color:#bdb3bd;border:1px solid rgba(255,255,255,.14);border-radius:4px;background:rgba(255,255,255,.035);transition:border-color .2s,background .2s}
+.wish-search:focus-within{border-color:rgba(245,208,97,.7);background:rgba(245,208,97,.045)}
+.wish-search input{min-width:0;width:100%;padding:10px 0;border:0;outline:0;background:transparent;color:#f5f0e8;font-size:12px}
+.wish-search input::placeholder{color:#918a95}
+.wish-search input::-webkit-search-cancel-button{cursor:pointer}
+.wish-filter-colors{display:flex;flex-wrap:wrap;gap:7px}
+.wish-filter-colors button{min-height:32px;padding:6px 11px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:rgba(255,255,255,.035);color:#aaa2ac;font-size:10px;font-weight:700;transition:color .2s,border-color .2s,background .2s}
+.wish-filter-colors button:hover,.wish-filter-colors button:focus-visible{color:#f5f0e8;border-color:rgba(255,255,255,.3)}
+.wish-filter-colors button[aria-pressed="true"]{color:#f5d061;border-color:rgba(245,208,97,.6);background:rgba(245,208,97,.09)}
+.wish-filter-colors .wish-filter-violet[aria-pressed="true"]{color:#d8b4fe;border-color:rgba(216,180,254,.6);background:rgba(124,58,237,.12)}
+.wish-filter-colors .wish-filter-rose[aria-pressed="true"]{color:#fda4af;border-color:rgba(253,164,175,.6);background:rgba(244,63,94,.11)}
+.wish-filter-colors .wish-filter-mint[aria-pressed="true"]{color:#a7f3d0;border-color:rgba(167,243,208,.6);background:rgba(52,211,153,.1)}
+.wish-results{margin:0 0 13px;color:#8e8793;font-size:10px;letter-spacing:.04em}
+.wish-empty{min-height:207px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px dashed rgba(245,208,97,.22);border-radius:5px;color:#bfb3bd;text-align:center;background:rgba(255,255,255,.025)}
+.wish-empty svg{color:#f5d061}
+.wish-empty p{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:17px}
+.wish-empty button{padding:6px 8px;border:0;border-bottom:1px solid rgba(245,208,97,.55);background:transparent;color:#f5d061;font-size:11px;font-weight:700}
+.wish-empty button:focus-visible{outline:2px solid #f5d061;outline-offset:3px}
