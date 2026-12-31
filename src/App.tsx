@@ -17,6 +17,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
   const setNewYear = useCallback((value: boolean) => setArrived(value), [])
+  const openCard = useCallback(() => setCardOpen(true), [])
+  const closeCard = useCallback(() => setCardOpen(false), [])
   const { needsGesture, unlock } = useCelebrationAudio(soundEnabled, arrived)
 
   useEffect(() => {
@@ -57,17 +59,17 @@ function App() {
     <FireworksCanvas finale={arrived} reducedMotion={reducedMotion} />
     <header className="site-header"><button className="brand" onClick={() => navigate('home')} aria-label="Back to top"><span className="brand-mark">✳</span><span><strong>THE MIDNIGHT</strong><small>EDITION <i>·</i> 2027</small></span></button>
       <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main navigation"><button onClick={() => navigate('home')}>The countdown</button><button onClick={() => navigate('wish-wall')}>Wish wall</button><button onClick={() => navigate('time-capsule')}>Time capsule</button></nav>
-      <div className="header-actions"><button className="sound-toggle" data-firework-skip onClick={toggleSound} aria-label={needsGesture ? 'Start celebration music' : soundEnabled ? 'Mute celebration music' : 'Enable celebration music'} aria-pressed={soundEnabled} title={needsGesture ? 'Tap to play music' : soundEnabled ? 'Music on' : 'Music off'}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}<span className="sound-label">{needsGesture ? 'TAP FOR MUSIC' : soundEnabled ? 'MUSIC ON' : 'MUSIC OFF'}</span></button><button className="header-cta magnetic" onClick={() => setCardOpen(true)}>Make a card <ArrowUpRight size={15} /></button><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
+      <div className="header-actions"><button className={`sound-toggle ${needsGesture ? 'needs-gesture' : ''}`} data-firework-skip onClick={toggleSound} aria-label={needsGesture ? 'Start celebration music' : soundEnabled ? 'Mute celebration music' : 'Enable celebration music'} aria-pressed={soundEnabled} title={needsGesture ? 'Tap to play music' : soundEnabled ? 'Music on' : 'Music off'}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}<span className="sound-label">{needsGesture ? 'TAP FOR MUSIC' : soundEnabled ? 'MUSIC ON' : 'MUSIC OFF'}</span></button><button className="header-cta magnetic" onClick={openCard}>Make a card <ArrowUpRight size={15} /></button><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
     </header>
     <main>
-      <HeroCountdown onCard={() => setCardOpen(true)} onNewYear={setNewYear} reducedMotion={reducedMotion} />
+      <HeroCountdown onCard={openCard} onNewYear={setNewYear} reducedMotion={reducedMotion} />
       <div className="marquee-band"><div><span>HERE’S TO WHAT’S NEXT</span><i>✦</i><span>HERE’S TO WHAT’S NEXT</span><i>✦</i><span>HERE’S TO WHAT’S NEXT</span><i>✦</i><span>HERE’S TO WHAT’S NEXT</span><i>✦</i></div></div>
       <WishWall reducedMotion={reducedMotion} />
       <TimeCapsule reducedMotion={reducedMotion} />
-      <section className="closing-section section-shell"><div className="closing-aura" /><div className="section-kicker"><span>03</span> / A FINAL TOAST</div><motion.div initial={{ opacity: 0, y: reducedMotion ? 0 : 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}><Sparkles className="closing-spark" size={30} /><h2>Here’s to the<br /><em>beautiful unknown.</em></h2><p>Whatever this new year holds, may you meet it with an open heart and a little bit of wonder.</p><button className="button button-gold magnetic" onClick={() => setCardOpen(true)}>Send a little joy <ArrowUpRight size={17} /></button></motion.div></section>
+      <section className="closing-section section-shell"><div className="closing-aura" /><div className="section-kicker"><span>03</span> / A FINAL TOAST</div><motion.div initial={{ opacity: 0, y: reducedMotion ? 0 : 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reducedMotion ? 0 : .7 }}><Sparkles className="closing-spark" size={30} /><h2>Here’s to the<br /><em>beautiful unknown.</em></h2><p>Whatever this new year holds, may you meet it with an open heart and a little bit of wonder.</p><button className="button button-gold magnetic" onClick={openCard}>Send a little joy <ArrowUpRight size={17} /></button></motion.div></section>
     </main>
     <footer className="site-footer"><div className="footer-brand"><span className="brand-mark">✳</span><span>THE MIDNIGHT EDITION <small>© 2027</small></span></div><span className="creator-credit">CRAFTED BY <strong>SHEBIN</strong> <span className="gold-star">✦</span></span><button onClick={() => navigate('home')}>BACK TO TOP ↑</button></footer>
-    <GreetingCardModal open={cardOpen} onClose={() => setCardOpen(false)} reducedMotion={reducedMotion} />
+    <GreetingCardModal open={cardOpen} onClose={closeCard} reducedMotion={reducedMotion} />
   </div>
 }
 

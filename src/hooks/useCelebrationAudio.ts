@@ -27,6 +27,12 @@ export function useCelebrationAudio(enabled: boolean, arrived: boolean) {
   const fadeTo = useCallback((track: HTMLAudioElement, target: number, duration: number, done?: () => void) => {
     const existing = fadesRef.current.get(track)
     if (existing) cancelAnimationFrame(existing)
+    if (document.hidden) {
+      track.volume = target
+      fadesRef.current.delete(track)
+      done?.()
+      return
+    }
     const from = track.volume
     const started = performance.now()
     const tick = (now: number) => {
@@ -130,6 +136,24 @@ export function useCelebrationAudio(enabled: boolean, arrived: boolean) {
       window.removeEventListener('keydown', resume)
     }
   }, [enabled, needsGesture, unlock])
+
+  useEffect(() => {
+    const finishHiddenFades = () => {
+      if (!document.hidden || !enabledRef.current || !tracksRef.current) return
+      stopFades()
+      const tracks = tracksRef.current
+      if (arrivedRef.current) {
+        tracks.countdown.volume = 0
+        tracks.countdown.pause()
+        tracks.newYear.volume = .62
+        tracks.fireworks.volume = .16
+      } else {
+        tracks.countdown.volume = .48
+      }
+    }
+    document.addEventListener('visibilitychange', finishHiddenFades)
+    return () => document.removeEventListener('visibilitychange', finishHiddenFades)
+  }, [stopFades])
 
   return { needsGesture, unlock }
 }

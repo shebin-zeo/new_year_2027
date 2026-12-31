@@ -36,16 +36,28 @@ export default function GreetingCardModal({ open, onClose, reducedMotion }: { op
   const [downloading, setDownloading] = useState(false)
   const [downloadError, setDownloadError] = useState('')
   const exportRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!open) return
     const previous = document.body.style.overflow
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key !== 'Tab' || !modalRef.current) return
+      const focusable = Array.from(modalRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])'))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (!modalRef.current.contains(document.activeElement)) { event.preventDefault(); first.focus() }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+    }
     document.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', onKey) }
+    return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', onKey); previousFocus?.focus() }
   }, [open, onClose])
 
   const download = async () => {
@@ -86,8 +98,8 @@ export default function GreetingCardModal({ open, onClose, reducedMotion }: { op
     setDownloadError('')
   }
 
-  return <AnimatePresence>{open && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-    <motion.div className="card-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" initial={{ opacity: 0, y: reducedMotion ? 0 : 24, scale: reducedMotion ? 1 : .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: reducedMotion ? 0 : 16 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }}>
+  return <AnimatePresence>{open && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}>
+    <motion.div ref={modalRef} className="card-modal glass-card" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" initial={{ opacity: 0, y: reducedMotion ? 0 : 24, scale: reducedMotion ? 1 : .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: reducedMotion ? 0 : 16 }} transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 30 }}>
       <div className="modal-head"><div><div className="section-kicker"><span>MAKE IT PERSONAL</span></div><h2 id="card-modal-title">A note worth <em>keeping.</em></h2></div><button ref={closeRef} className="icon-button" onClick={onClose} aria-label="Close card maker"><X size={20} /></button></div>
       <div className="modal-grid"><div className="modal-form">
         <label htmlFor="recipient">TO</label><input id="recipient" value={details.recipient} maxLength={48} onChange={event => update('recipient', event.target.value)} placeholder="Someone wonderful" />
