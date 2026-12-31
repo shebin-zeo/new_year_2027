@@ -4,18 +4,18 @@ A client-side New Year celebration built with React 19, TypeScript, Vite, Tailwi
 
 ## Run locally
 
-Requires Node.js 20.19+ (or 22.12+).
+Requires Node.js 22.13+ for the lint and test tools.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Run `npm run build` to type-check and create a production build.
+Run `npm run lint`, `npm test`, and `npm run build` before opening a pull request. The build command type-checks the app and creates the production site.
 
 ## Free deployment with GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds the site on GitHub using Node 20, so your local Node version does not affect deployment.
+The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.
 
 1. The public repository is `shebin-zeo/new_year_2027`.
 2. From this folder, commit and push the source:

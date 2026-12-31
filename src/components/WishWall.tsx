@@ -2,9 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Heart, Plus, Search, Sparkles, Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useStoredState } from '../lib/storage'
-
-type Wish = { id: string; text: string; author: string; color: string; date: string; seed?: boolean; likes: number; liked?: boolean }
-type WishSort = 'recent' | 'popular'
+import { selectWishes, type Wish, type WishSort } from '../lib/wishes'
 
 const colors = [
   { name: 'Champagne', value: 'gold' },
@@ -32,16 +30,7 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
   const [sortBy, setSortBy] = useStoredState<WishSort>('midnight-2027-wish-sort', 'recent')
   const [justAdded, setJustAdded] = useState(false)
 
-  const search = query.trim().toLocaleLowerCase()
-  const filteredWishes = wishes.filter(wish =>
-    (filterColor === 'all' || wish.color === filterColor) &&
-    (!likedOnly || wish.liked === true) &&
-    (!mineOnly || !wish.seed) &&
-    (!search || `${wish.text} ${wish.author}`.toLocaleLowerCase().includes(search)),
-  )
-  const visibleWishes = sortBy === 'popular'
-    ? [...filteredWishes].sort((first, second) => second.likes - first.likes)
-    : filteredWishes
+  const visibleWishes = selectWishes(wishes, { query, color: filterColor, likedOnly, mineOnly, sortBy })
 
   const clearFilters = () => {
     setQuery('')
