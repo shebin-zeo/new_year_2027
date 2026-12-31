@@ -52,9 +52,9 @@ export default function HeroCountdown({ preview, onPreview, onCard, onNewYear, r
       <div className="countdown-head"><span><span className="live-dot" /> {arrived || preview ? 'THE CELEBRATION IS HERE' : 'COUNTING DOWN TO MIDNIGHT'}</span><span className="countdown-zone"><MapPin size={13} /> YOUR LOCAL TIME · {zone.toUpperCase()}</span></div>
       <div className="countdown-main">
         <div className="countdown-grid" aria-live="off">{units.map((unit, index) => <div className="countdown-unit" key={unit.label}><strong className="tabular-nums">{String(arrived || preview ? 0 : unit.value).padStart(2, '0')}</strong><span>{unit.label}</span>{index < 3 && <i>:</i>}</div>)}</div>
-        <button className={`preview-button ${preview ? 'active' : ''}`} onClick={onPreview} aria-pressed={preview}><Sparkles size={16} /> {preview ? 'End preview' : 'Preview celebration'}</button>
+        <button className={`preview-button ${preview ? 'active' : ''}`} data-firework-skip onClick={onPreview} aria-pressed={preview}><Sparkles size={16} /> {preview ? 'End preview' : 'Preview celebration'}</button>
       </div>
     </motion.div>
-    <div className="hero-bottom"><span>SCROLL TO CELEBRATE</span><span className="scroll-line" /><span>01 / 03</span></div>
+    <div className="hero-bottom"><span>SCROLL TO CELEBRATE</span><span className="scroll-line" /><span className="tap-hint">✦ &nbsp; TAP ANYWHERE TO LIGHT UP THE SKY</span><span>01 / 03</span></div>
   </section>
 }

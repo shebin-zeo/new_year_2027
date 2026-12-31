@@ -45,14 +45,19 @@ function App() {
   }, [reducedMotion])
 
   const navigate = (id: string) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }) }
-  const celebrate = () => { setPreview(!preview); if (!preview) window.dispatchEvent(new CustomEvent('newyear:burst')) }
+  const celebrate = () => setPreview(!preview)
+  const toggleSound = () => {
+    const enabling = !soundEnabled
+    setSoundEnabled(enabling)
+    if (enabling) window.dispatchEvent(new CustomEvent('newyear:burst', { detail: { x: window.innerWidth * .75, y: window.innerHeight * .28, forceSound: true } }))
+  }
 
-  return <div className="app-shell" ref={shellRef}>
+  return <div className={`app-shell ${preview || arrived ? 'celebrating' : ''}`} ref={shellRef}>
     <div className="cursor-glow" aria-hidden="true" />
     <FireworksCanvas finale={preview || arrived} soundEnabled={soundEnabled} reducedMotion={reducedMotion} />
     <header className="site-header"><button className="brand" onClick={() => navigate('home')} aria-label="Back to top"><span className="brand-mark">✳</span><span><strong>THE MIDNIGHT</strong><small>EDITION <i>·</i> 2027</small></span></button>
       <nav className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Main navigation"><button onClick={() => navigate('home')}>The countdown</button><button onClick={() => navigate('wish-wall')}>Wish wall</button><button onClick={() => navigate('time-capsule')}>Time capsule</button></nav>
-      <div className="header-actions"><button className="sound-toggle" onClick={() => setSoundEnabled(!soundEnabled)} aria-label={soundEnabled ? 'Mute fireworks sounds' : 'Enable fireworks sounds'} title={soundEnabled ? 'Sound on' : 'Sound off'}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}</button><button className="header-cta magnetic" onClick={() => setCardOpen(true)}>Make a card <ArrowUpRight size={15} /></button><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
+      <div className="header-actions"><button className="sound-toggle" data-firework-skip onClick={toggleSound} aria-label={soundEnabled ? 'Mute fireworks sounds' : 'Enable fireworks sounds'} aria-pressed={soundEnabled} title={soundEnabled ? 'Sound on' : 'Sound off'}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}<span className="sound-label">{soundEnabled ? 'SOUND ON' : 'SOUND OFF'}</span></button><button className="header-cta magnetic" onClick={() => setCardOpen(true)}>Make a card <ArrowUpRight size={15} /></button><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div>
     </header>
     <main>
       <HeroCountdown preview={preview} onPreview={celebrate} onCard={() => setCardOpen(true)} onNewYear={setNewYear} reducedMotion={reducedMotion} />

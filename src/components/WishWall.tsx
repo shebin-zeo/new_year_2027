@@ -48,7 +48,7 @@ export default function WishWall({ reducedMotion }: { reducedMotion: boolean }) 
         <input id="wish-name" maxLength={40} value={author} onChange={event => setAuthor(event.target.value)} placeholder="Your name or a little alias" />
         <label>CHOOSE YOUR GLOW</label>
         <div className="color-picker">{colors.map(item => <button type="button" key={item.value} className={`color-choice color-${item.value} ${color === item.value ? 'selected' : ''}`} onClick={() => setColor(item.value)} title={item.name} aria-label={`${item.name} theme`} aria-pressed={color === item.value} />)}</div>
-        <button className="button button-gold wish-submit" type="submit"><Plus size={17} /> Pin my wish <ArrowUpRight size={17} /></button>
+        <button className="button button-gold wish-submit" data-firework-skip type="submit"><Plus size={17} /> Pin my wish <ArrowUpRight size={17} /></button>
         <AnimatePresence>{justAdded && <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="success-note">Your wish is on the wall ✦</motion.div>}</AnimatePresence>
       </form>
       <div className="wishes-area"><div className="wall-label"><span>NOTES TO THE FUTURE</span><span>{wishes.length.toString().padStart(2, '0')} WISHES <span className="gold-star">✦</span></span></div>
