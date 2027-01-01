@@ -48,3 +48,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .wish-sort select{min-height:34px;min-width:130px;padding:5px 26px 5px 10px;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:#17151f;color:#eee6e2;font-size:11px;font-weight:600;letter-spacing:0;cursor:pointer;color-scheme:dark}
 .wish-sort select:hover{border-color:rgba(245,208,97,.5)}
 .wish-sort select:focus-visible{outline:2px solid #f5d061;outline-offset:2px}
+.capsule-progress{margin:-8px 0 25px}
+.capsule-progress-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:10px;letter-spacing:.14em;color:#a99aa3}
+.capsule-progress-heading strong{color:#f5d061;font-size:11px;letter-spacing:0;font-weight:700}
+.capsule-progress-track{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.capsule-progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d5a948,#f5d061);transition:width .4s ease}
+.capsule-card{display:flex;flex-direction:column}
+.capsule-card-complete{border-color:rgba(245,208,97,.45);background:rgba(245,208,97,.06)}
+.capsule-goal-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;min-height:36px;margin-top:auto;padding:7px 11px;border:1px solid rgba(245,208,97,.4);border-radius:3px;background:transparent;color:#e8d8ad;font-size:11px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.capsule-card p+.capsule-goal-toggle{margin-top:20px}
+.capsule-goal-toggle:hover,.capsule-goal-toggle[aria-pressed="true"]{background:rgba(245,208,97,.14);border-color:#f5d061;color:#f5d061}
+.capsule-goal-toggle:focus-visible{outline:2px solid #f5d061;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.capsule-progress-track span,.capsule-goal-toggle{transition:none}}

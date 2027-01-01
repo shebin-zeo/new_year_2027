@@ -43,7 +43,7 @@ test('keeps a pinned wish and its like after reload', async ({ page }) => {
   await expect(wall.getByRole('button', { name: 'Unlike wish from Mira' })).toBeVisible()
 })
 
-test('saves a time capsule goal across reloads', async ({ page }) => {
+test('saves goal progress and resets it when the goal changes', async ({ page }) => {
   await page.goto('/')
   const capsule = page.locator('#time-capsule')
 
@@ -55,6 +55,20 @@ test('saves a time capsule goal across reloads', async ({ page }) => {
   await page.reload()
   await capsule.getByRole('tab', { name: /2027/ }).click()
   await expect(capsule.getByText('Learn to paint')).toBeVisible()
+  const progress = capsule.getByRole('progressbar', { name: '2027 goals completed' })
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
+
+  await capsule.getByRole('button', { name: 'Mark goal 1 complete' }).click()
+  await expect(progress).toHaveAttribute('aria-valuenow', '1')
+  await page.reload()
+  await capsule.getByRole('tab', { name: /2027/ }).click()
+  await expect(capsule.getByRole('button', { name: 'Mark goal 1 incomplete' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(progress).toHaveAttribute('aria-valuenow', '1')
+
+  await capsule.getByRole('button', { name: 'Edit your notes' }).click()
+  await capsule.getByRole('textbox', { name: /A dream/ }).fill('Learn to paint landscapes')
+  await capsule.getByRole('button', { name: 'Done editing' }).click()
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
 })
 
 test('downloads a personalized greeting card PNG', async ({ page }) => {

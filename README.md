@@ -37,7 +37,7 @@ The Vite base path is set automatically for a normal project repository or a `YO
 
 Lighthouse CI introduces two development-only packages with reviewed license exceptions: `argparse@3.0.5` (PSF-2.0) and `axe-core@4.14.1` (MPL-2.0). The exceptions are versioned so upgrades need a fresh review; vulnerability checks remain enabled.
 
-Wishes, time capsule notes, greeting card details, and the sound preference are saved in the current browser's localStorage. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
+Wishes, time capsule notes and goal progress, greeting card details, and the sound preference are saved in the current browser's localStorage. Mark 2027 goals complete in the time capsule; editing a completed goal resets its progress. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
 
 The firework crackle recording lives in `public/audio`. There is no music before or after midnight. The fireworks finale and interactive bursts begin at local midnight; the sound control appears then and is off by default. Visitors can enable the low crackle ambience, and the control prompts for a tap if the browser blocks playback.
 
