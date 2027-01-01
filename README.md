@@ -13,6 +13,8 @@ npm run dev
 
 Run `npm run lint`, `npm test`, and `npm run build` before opening a pull request. The build command type-checks the app and creates the production site.
 
+Run `npx playwright install chromium` once, then `npm run test:e2e` to test the countdown, wishes, time capsule, and greeting card in desktop and 375px mobile Chromium. The browser tests start their own local Vite server. CI installs Chromium and runs them before deployment.
+
 ## Free deployment with GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.
