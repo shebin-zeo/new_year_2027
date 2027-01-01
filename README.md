@@ -33,6 +33,8 @@ The Vite base path is set automatically for a normal project repository or a `YO
 
 `.github/workflows/security.yml` scans pull requests for exposed secrets with Gitleaks. Dependency Review checks newly introduced packages for high-severity vulnerabilities and reviews their licenses against the allowlist in that workflow. Update the allowlist through a reviewed pull request if the project deliberately adopts another license.
 
+Lighthouse CI introduces two development-only packages with reviewed license exceptions: `argparse@3.0.5` (PSF-2.0) and `axe-core@4.14.1` (MPL-2.0). The exceptions are versioned so upgrades need a fresh review; vulnerability checks remain enabled.
+
 Wishes, time capsule notes, greeting card details, and the sound preference are saved in the current browser's localStorage. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
 
 Audio files live in `public/audio`. When visitors enable music, the countdown track plays before local midnight, then switches to the New Year track with a low fireworks ambience at midnight. The fireworks finale and interactive bursts begin only at midnight. Browsers may require a tap before audio can start; the music control shows this when needed.
