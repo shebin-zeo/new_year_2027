@@ -7,10 +7,17 @@ test('switches to the celebration at local midnight', async ({ page }) => {
 
   await expect(page.locator('.hero-title')).toContainText('The best is')
   await expect(page.locator('.app-shell')).not.toHaveClass(/celebrating/)
+  await expect(page.getByRole('button', { name: 'Enable fireworks sound' })).toHaveCount(0)
 
   await page.clock.setFixedTime(new Date('2027-01-01T00:00:01+05:30'))
   await expect(page.locator('.hero-title')).toContainText('Year 2027')
   await expect(page.locator('.app-shell')).toHaveClass(/celebrating/)
+  const sound = page.getByRole('button', { name: 'Enable fireworks sound' })
+  await expect(sound).toBeVisible()
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  await sound.click()
+  await expect(page.locator('.sound-toggle')).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('midnight-2027-fireworks-sound'))).toBe('true')
 })
 
 test('keeps a pinned wish and its like after reload', async ({ page }) => {

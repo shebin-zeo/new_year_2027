@@ -39,6 +39,6 @@ Lighthouse CI introduces two development-only packages with reviewed license exc
 
 Wishes, time capsule notes, greeting card details, and the sound preference are saved in the current browser's localStorage. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
 
-Audio files live in `public/audio`. When visitors enable music, the countdown track plays before local midnight, then switches to the New Year track with a low fireworks ambience at midnight. The fireworks finale and interactive bursts begin only at midnight. Browsers may require a tap before audio can start; the music control shows this when needed.
+The firework crackle recording lives in `public/audio`. There is no music before or after midnight. The fireworks finale and interactive bursts begin at local midnight; the sound control appears then and is off by default. Visitors can enable the low crackle ambience, and the control prompts for a tap if the browser blocks playback.
 
 Because storage is local to each browser, visitors see their own wishes and notes rather than a shared public wall.
