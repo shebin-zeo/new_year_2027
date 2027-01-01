@@ -17,6 +17,8 @@ Run `npm run test:coverage` for a detailed report in `coverage/`. CI enforces pe
 
 Run `npx playwright install chromium` once, then `npm run test:e2e` to test the countdown, wishes, time capsule, and greeting card in desktop and 375px mobile Chromium. The browser tests start their own local Vite server. CI installs Chromium and runs them before deployment.
 
+Run `npm run build` and then `npm run test:lighthouse` to audit the production site locally with Chrome. CI repeats the mobile Lighthouse audit three times, checks the median performance, accessibility, best-practices, and SEO scores, and attaches the reports to the workflow run. The score floors in `lighthouserc.cjs` are initial baselines; review the report before tightening them.
+
 ## Free deployment with GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.

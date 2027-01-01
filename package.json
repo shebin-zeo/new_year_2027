@@ -12,6 +12,7 @@
     "test": "vitest run src",
     "test:coverage": "vitest run src --coverage",
     "test:e2e": "playwright test",
+    "test:lighthouse": "lhci collect && lhci assert",
     "build": "tsc --noEmit -p tsconfig.app.json && vite build",
     "preview": "vite preview"
   },
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "0.18.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.1.0",
     "@vitest/coverage-v8": "5.1.2",
