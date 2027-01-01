@@ -13,6 +13,7 @@ describe('New Year countdown', () => {
   it('rounds a partial second up for display', () => {
     expect(getCountdownUnits(1001).map(unit => unit.value)).toEqual([0, 0, 0, 2])
     expect(getCountdownUnits(1).map(unit => unit.value)).toEqual([0, 0, 0, 1])
+    expect(getCountdownUnits(-1).map(unit => unit.value)).toEqual([0, 0, 0, 0])
   })
 
   it('splits a longer countdown into days, hours, minutes, and seconds', () => {
