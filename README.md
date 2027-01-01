@@ -23,7 +23,9 @@ Run `npm run build` and then `npm run test:lighthouse` to audit the production s
 
 The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.
 
-The public repository is `shebin-zeo/new_year_2027`. Make changes on a feature branch, push it, and open a pull request into `main`. Review the required checks before merging. The merge triggers the Pages workflow and publishes the site at `https://shebin-zeo.github.io/new_year_2027/`.
+The public repository is `shebin-zeo/new_year_2027`. Make changes on a feature branch, push it, and open a pull request into `dev`. After the checks pass, merge into `dev`. When the changes are ready to publish, open a pull request from `dev` into `main` and merge it after its checks pass. Only a push to `main` deploys the site at `https://shebin-zeo.github.io/new_year_2027/`. Manual workflow runs verify the code without deploying.
+
+Protect both `dev` and `main` with GitHub rulesets that require pull requests, block force pushes and deletion, and require the build, browser test, CodeQL, secret scan, and dependency review checks. Add a check to the required list after it has run on a pull request targeting that branch.
 
 In **Settings → Pages**, keep **Build and deployment → Source** set to **GitHub Actions**.
 
