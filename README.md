@@ -13,17 +13,24 @@ npm run dev
 
 Run `npm run lint`, `npm test`, and `npm run build` before opening a pull request. The build command type-checks the app and creates the production site.
 
-Run `npm run test:coverage` for a detailed report in `coverage/`. CI enforces per-file thresholds for the countdown and wish selection modules and uploads the report. These unit metrics cover those two modules; browser interactions are checked by Playwright.
-
 Run `npx playwright install chromium` once, then `npm run test:e2e` to test the countdown, wishes, time capsule, and greeting card in desktop and 375px mobile Chromium. The browser tests start their own local Vite server. CI installs Chromium and runs them before deployment.
 
 ## Free deployment with GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.
 
-The public repository is `shebin-zeo/new_year_2027`. Make changes on a feature branch, push it, and open a pull request into `main`. Review the required checks before merging. The merge triggers the Pages workflow and publishes the site at `https://shebin-zeo.github.io/new_year_2027/`.
+1. The public repository is `shebin-zeo/new_year_2027`.
+2. From this folder, commit and push the source:
 
-In **Settings → Pages**, keep **Build and deployment → Source** set to **GitHub Actions**.
+   ```bash
+   git add .
+   git commit -m "Launch New Year 2027 site"
+   git remote add origin https://github.com/shebin-zeo/new_year_2027.git
+   git push -u origin main
+   ```
+
+3. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. If the first workflow ran before you enabled Pages, rerun it from the **Actions** tab.
+4. The workflow publishes the site at `https://shebin-zeo.github.io/new_year_2027/`. Later pushes to `main` deploy automatically.
 
 The Vite base path is set automatically for a normal project repository or a `YOUR_USERNAME.github.io` user site.
 
