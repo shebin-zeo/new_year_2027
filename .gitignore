@@ -3,6 +3,7 @@ dist/
 coverage/
 .lighthouseci/
 .vitest/
+.wrangler/
 playwright-report/
 test-results/
 *.tsbuildinfo
