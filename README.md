@@ -17,6 +17,8 @@ Run `npm run test:coverage` for a detailed report in `coverage/`. CI enforces pe
 
 Run `npx playwright install chromium` once, then `npm run test:e2e` to test the countdown, wishes, time capsule, and greeting card in desktop and 375px mobile Chromium. The browser tests start their own local Vite server. CI installs Chromium and runs them before deployment.
 
+Run `npm run build` and then `npm run test:lighthouse` to audit the production site locally with Chrome. CI repeats the mobile Lighthouse audit three times, checks the median performance, accessibility, best-practices, and SEO scores, and attaches the reports to the workflow run. The score floors in `lighthouserc.cjs` are initial baselines; review the report before tightening them.
+
 ## Free deployment with GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` installs from the committed lockfile, audits dependencies, lints and tests the code, then builds the site on GitHub using Node 22.
@@ -30,6 +32,8 @@ The Vite base path is set automatically for a normal project repository or a `YO
 ## Pull request security checks
 
 `.github/workflows/security.yml` scans pull requests for exposed secrets with Gitleaks. Dependency Review checks newly introduced packages for high-severity vulnerabilities and reviews their licenses against the allowlist in that workflow. Update the allowlist through a reviewed pull request if the project deliberately adopts another license.
+
+Lighthouse CI introduces two development-only packages with reviewed license exceptions: `argparse@3.0.5` (PSF-2.0) and `axe-core@4.14.1` (MPL-2.0). The exceptions are versioned so upgrades need a fresh review; vulnerability checks remain enabled.
 
 Wishes, time capsule notes, greeting card details, and the sound preference are saved in the current browser's localStorage. Greeting cards are exported as high-resolution PNG files directly in the browser. No server or account is needed.
 

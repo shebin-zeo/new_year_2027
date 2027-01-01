@@ -39,3 +39,5 @@ jobs:
           fail-on-scopes: runtime, development
           license-check: true
           allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, CC0-1.0, Unlicense
+          # Reviewed Lighthouse development dependencies; upgrades require another license review.
+          allow-dependencies-licenses: 'pkg:npm/argparse@3.0.5, pkg:npm/axe-core@4.14.1'
